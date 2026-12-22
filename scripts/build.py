@@ -260,6 +260,8 @@ def build(root=ROOT, out=None):
         shutil.rmtree(output)
     output.mkdir(parents=True)
     shutil.copytree(root/'assets',output/'assets')
+    if (root/'calendar').exists():
+        shutil.copytree(root/'calendar',output/'calendar')
     (output/'.nojekyll').touch()
     if (root/'CNAME').exists():
         shutil.copyfile(root/'CNAME',output/'CNAME')
